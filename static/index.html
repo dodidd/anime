@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0b0e17">
+  <title>补番计划 · 自动追番与剧集下载</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#view">跳到主要内容</a>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a class="brand-mark" href="#/dashboard" aria-label="补番计划首页">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#987dff"/>
+                <stop offset="0.55" stop-color="#7b6cff"/>
+                <stop offset="1" stop-color="#ff7ba6"/>
+              </linearGradient>
+            </defs>
+            <rect width="48" height="48" rx="14" fill="url(#brandGrad)"/>
+            <path d="M19.2 14.6v18.8L33.4 24 19.2 14.6Z" fill="#fff" fill-opacity=".96"/>
+            <circle cx="36.5" cy="11.8" r="3.2" fill="#fff" fill-opacity=".9"/>
+            <path d="M9.5 10.5v6.2M6.4 13.6h6.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".75"/>
+          </svg>
+        </a>
+        <div class="brand-copy">
+          <strong>补番计划</strong>
+          <span>AUTO ANIME</span>
+        </div>
+        <button class="icon-btn theme-btn" type="button" data-action="toggle-theme" aria-label="切换到浅色主题" title="切换到浅色主题">
+          <span data-icon="sun"></span>
+        </button>
+      </div>
+
+      <div class="nav-label">我的番剧</div>
+      <nav class="nav" aria-label="主导航">
+        <a class="nav-item" href="#/dashboard" data-route="dashboard">
+          <span class="nav-icon" data-icon="home"></span><span>总览</span>
+        </a>
+        <a class="nav-item" href="#/anime" data-route="anime">
+          <span class="nav-icon" data-icon="tv"></span><span>新番列表</span>
+        </a>
+        <a class="nav-item" href="#/releases" data-route="releases">
+          <span class="nav-icon" data-icon="rss"></span><span>最新资源</span>
+        </a>
+        <a class="nav-item" href="#/subscriptions" data-route="subscriptions">
+          <span class="nav-icon" data-icon="bookmark"></span><span>我的订阅</span>
+          <span class="nav-badge" id="badge-subscriptions"></span>
+        </a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+
+      <div class="sidebar-tip">
+        <span class="tip-icon" data-icon="sparkles"></span>
+        <p>订阅后，新一集自动发送到迅雷 / BitComet；点开订阅番剧可看剧集列表手动下载。</p>
+      </div>
+
+      <div class="side-status" id="side-status">
+        <div class="side-status-head">
+          <span class="pulse-dot" id="pulse-dot"></span>
+          <span id="side-status-label">自动检查</span>
+        </div>
+        <p id="side-status-sub">正在读取状态…</p>
+        <button class="btn btn-sm btn-side" type="button" data-action="check-all">
+          <span data-icon="refresh"></span><span>立即检查</span>
+        </button>
+      </div>
+      <a class="nav-item nav-item-subtle" href="#/settings" data-route="settings">
+        <span class="nav-icon" data-icon="settings"></span><span>设置</span>
+      </a>
+      <div class="side-foot">v1.0.0 · 本地运行 · 数据不出本机</div>
+    </aside>
+
+    <div class="app-main">
+      <header class="mobile-bar">
+        <a class="mobile-brand" href="#/dashboard" aria-label="补番计划首页">
+          <span class="mobile-logo">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="gradMobile" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#987dff"/>
+                  <stop offset=".55" stop-color="#7b6cff"/>
+                  <stop offset="1" stop-color="#ff7ba6"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="14" fill="url(#gradMobile)"/>
+              <path d="M19.2 14.6v18.8L33.4 24 19.2 14.6Z" fill="#fff"/>
+            </svg>
+          </span>
+          <span>补番计划</span>
+        </a>
+        <div class="mobile-bar-right">
+          <span class="mobile-state" id="mobile-state"><i class="pulse-dot"></i><span>自动检查中</span></span>
+          <button class="icon-btn" type="button" data-action="toggle-theme" aria-label="切换到浅色主题" title="切换到浅色主题">
+            <span data-icon="sun"></span>
+          </button>
+        </div>
+      </header>
+
+      <main id="view" class="view" tabindex="-1">
+        <div class="boot-splash">
+          <div class="boot-mark">
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <defs>
+                <linearGradient id="gradBoot" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#987dff"/>
+                  <stop offset=".55" stop-color="#7b6cff"/>
+                  <stop offset="1" stop-color="#ff7ba6"/>
+                </linearGradient>
+              </defs>
+              <rect width="48" height="48" rx="14" fill="url(#gradBoot)"/>
+              <path d="M19.2 14.6v18.8L33.4 24 19.2 14.6Z" fill="#fff"/>
+            </svg>
+          </div>
+          <p>正在整理新番…</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" aria-label="移动导航">
+    <a href="#/dashboard" data-route="dashboard"><span data-icon="home"></span><em>总览</em></a>
+    <a href="#/anime" data-route="anime"><span data-icon="tv"></span><em>新番</em></a>
+    <a href="#/releases" data-route="releases"><span data-icon="rss"></span><em>资源</em></a>
+    <a href="#/subscriptions" data-route="subscriptions"><span data-icon="bookmark"></span><em>订阅</em></a>
+    <a href="#/settings" data-route="settings"><span data-icon="settings"></span><em>设置</em></a>
+  </nav>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

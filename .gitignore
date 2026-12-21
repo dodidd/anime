@@ -1,0 +1,42 @@
+# Runtime data and local downloads
+data/
+downloads/
+*.log
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.torrent
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+
+# Build, packaging and local archives
+build/
+dist/
+*.zip
+*.bundle
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
